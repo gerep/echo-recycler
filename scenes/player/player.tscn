@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://b2blpjgahybld"]
+
+[ext_resource type="Texture2D" uid="uid://dm5o4l4p4t5vs" path="res://assets/tiles/tile_0105.png" id="1_8afob"]
+[ext_resource type="Script" uid="uid://c1v4bipcsc18t" path="res://scenes/player/player.gd" id="1_dovo2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dovo2"]
+size = Vector2(6, 6)
+
+[node name="Player" type="CharacterBody2D" unique_id=151969942]
+collision_layer = 2
+collision_mask = 13
+script = ExtResource("1_dovo2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=409202788]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_dovo2")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1668195463]
+texture_filter = 1
+texture = ExtResource("1_8afob")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=572022148]
+zoom = Vector2(4, 4)
+position_smoothing_enabled = true

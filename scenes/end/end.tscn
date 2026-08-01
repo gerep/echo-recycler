@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://k2ihfuungjt4"]
+
+[ext_resource type="Script" uid="uid://cjdgdhifoeecv" path="res://scenes/end/end.gd" id="1_p1qr3"]
+[ext_resource type="Texture2D" uid="uid://w5nvpjeuxc02" path="res://assets/tiles/closed_door.png" id="2_8srqk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8bdhr"]
+size = Vector2(16, 11)
+
+[node name="End" type="Area2D" unique_id=1920519813]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_p1qr3")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=563661791]
+texture = ExtResource("2_8srqk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1582079476]
+position = Vector2(0, 2.5)
+shape = SubResource("RectangleShape2D_8bdhr")

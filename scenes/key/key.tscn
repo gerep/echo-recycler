@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dmjphmpjtsgn4"]
+
+[ext_resource type="Texture2D" uid="uid://dwont2owx4ijc" path="res://assets/tiles/tile_0066.png" id="1_xertp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_20cm6"]
+size = Vector2(8, 7)
+
+[node name="Key" type="Area2D" unique_id=656800669]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=220363072]
+texture = ExtResource("1_xertp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1515033946]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_20cm6")
