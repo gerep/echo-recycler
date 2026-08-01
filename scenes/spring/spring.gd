@@ -1,6 +1,6 @@
 extends Area2D
 
-@export var launch_speed := 480.0
+@export var launch_speed := 100.0
 @export var animation_duration := 0.2
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
