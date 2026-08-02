@@ -5,7 +5,7 @@ signal died(death_position: Vector2, death_velocity: Vector2)
 @export var move_speed := 120.0
 @export var acceleration := 1200.0
 @export var deceleration := 1800.0
-@export var jump_velocity := -300.0
+@export var jump_velocity := -270.0
 @export var coyote_time := 0.1
 @export var jump_buffer_time := 0.1
 @export var max_fall_speed := 500.0
@@ -14,6 +14,8 @@ signal died(death_position: Vector2, death_velocity: Vector2)
 var _coyote_timer := 0.0
 var _jump_buffer_timer := 0.0
 var _is_dead := false
+
+@onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 
 
 func _physics_process(delta: float) -> void:
@@ -47,6 +49,19 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 	_push_corpses(direction)
+	_update_animation(direction)
+
+
+func _update_animation(direction: float) -> void:
+	if not is_on_floor():
+		animated_sprite_2d.play("jump")
+	elif absf(velocity.x) > 1.0:
+		animated_sprite_2d.play("running")
+	else:
+		animated_sprite_2d.play("idle")
+
+	if direction != 0.0:
+		animated_sprite_2d.flip_h = direction < 0.0
 
 
 func _push_corpses(direction: float) -> void:
@@ -87,6 +102,7 @@ func launch_upward(speed: float) -> void:
 	velocity.y = -absf(speed)
 	_coyote_timer = 0.0
 	_jump_buffer_timer = 0.0
+	animated_sprite_2d.play("jump")
 
 
 func _unhandled_input(event: InputEvent) -> void:

@@ -2,9 +2,46 @@
 
 [ext_resource type="Texture2D" uid="uid://dm5o4l4p4t5vs" path="res://assets/tiles/tile_0105.png" id="1_8afob"]
 [ext_resource type="Script" uid="uid://c1v4bipcsc18t" path="res://scenes/player/player.gd" id="1_dovo2"]
+[ext_resource type="Texture2D" uid="uid://d1i20akr356ts" path="res://assets/tiles/tile_0108c.png" id="3_gmlin"]
+[ext_resource type="Texture2D" uid="uid://boasl2ob353gh" path="res://assets/tiles/tile_0107.png" id="4_75vfm"]
+[ext_resource type="Texture2D" uid="uid://o2nf44grewak" path="res://assets/tiles/tile_0106.png" id="5_0owmy"]
+[ext_resource type="Texture2D" uid="uid://cmnx037ehfpxk" path="res://assets/tiles/tile_0106b.png" id="6_qek5x"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dovo2"]
 size = Vector2(6, 6)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_20cm6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_8afob")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_gmlin")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_75vfm")
+}],
+"loop": 1,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_0owmy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_qek5x")
+}],
+"loop": 1,
+"name": &"running",
+"speed": 5.0
+}]
 
 [node name="Player" type="CharacterBody2D" unique_id=151969942]
 collision_layer = 2
@@ -15,9 +52,11 @@ script = ExtResource("1_dovo2")
 position = Vector2(0, 1)
 shape = SubResource("RectangleShape2D_dovo2")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1668195463]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=131772970]
 texture_filter = 1
-texture = ExtResource("1_8afob")
+sprite_frames = SubResource("SpriteFrames_20cm6")
+animation = &"running"
+autoplay = "idle"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=572022148]
 zoom = Vector2(3, 3)
