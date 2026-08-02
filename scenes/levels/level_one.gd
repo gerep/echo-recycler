@@ -17,6 +17,9 @@ const RESPAWN_OFFSETS := [
 ]
 
 @onready var spawn_point: Marker2D = $SpawnPoint
+@onready var keys_count: Label = %KeysCount
+
+@export var required_keys: int = 1
 
 var player: CharacterBody2D
 var dead_bodies: Array[RigidBody2D] = []
@@ -27,7 +30,14 @@ var _fade_rect: ColorRect
 func _ready() -> void:
 	_create_transition_overlay()
 	_connect_player($Player)
-	player.ui_set_available_corpses(MAX_DEAD_BODIES)
+
+	GameManager.level_required_keys = required_keys
+	GameManager.key_collected.connect(_key_collected)
+	keys_count.text = str(required_keys)
+
+
+func _key_collected() -> void:
+	keys_count.text = str(GameManager.level_required_keys - GameManager.total_keys)
 
 
 func _create_transition_overlay() -> void:

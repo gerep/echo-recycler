@@ -9,8 +9,9 @@ func _ready() -> void:
 
 
 func _on_body_entered(_body: Node2D) -> void:
+	set_deferred(&"monitoring", false)
+	GameManager.key_collected.emit()
 	sprite_2d.visible = false
 	gpu_particles_2d.emitting = true
-	GameManager.key_collected.emit()
 	await gpu_particles_2d.finished
 	queue_free()
