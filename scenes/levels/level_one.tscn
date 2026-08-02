@@ -258,7 +258,7 @@ launch_speed = 400.0
 position = Vector2(279, 112)
 
 [node name="Key" parent="." unique_id=656800669 instance=ExtResource("7_w53h0")]
-position = Vector2(240.67947, 31.547798)
+position = Vector2(241, 32)
 
 [node name="Player" parent="." unique_id=151969942 instance=ExtResource("2_sn7cj")]
 position = Vector2(12, 84)

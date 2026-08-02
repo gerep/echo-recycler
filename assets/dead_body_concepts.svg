@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="200" viewBox="0 0 480 200" shape-rendering="crispEdges">
+  <rect width="480" height="200" fill="#4b4a4d"/>
+  <rect x="8" y="8" width="464" height="184" fill="#353438" stroke="#f5a000" stroke-width="4"/>
+
+  <g fill="#f5eee8" font-family="monospace" font-size="12" font-weight="bold">
+    <text x="38" y="32">DARK SILHOUETTE</text>
+    <text x="194" y="32">BONE MARK</text>
+    <text x="348" y="32">FLAT POSE</text>
+  </g>
+
+  <!-- Recommended: a consistent dark corpse silhouette. -->
+  <g transform="translate(64 72) scale(8)">
+    <rect x="2" y="0" width="3" height="1" fill="#1f2734"/>
+    <rect x="1" y="1" width="5" height="5" fill="#1f2734"/>
+    <rect x="0" y="2" width="7" height="3" fill="#1f2734"/>
+    <rect x="2" y="6" width="1" height="2" fill="#1f2734"/>
+    <rect x="5" y="6" width="1" height="2" fill="#1f2734"/>
+    <rect x="1" y="2" width="1" height="1" fill="#687386"/>
+    <rect x="5" y="2" width="1" height="1" fill="#687386"/>
+  </g>
+
+  <!-- Same readable silhouette with one tiny, high-contrast death mark. -->
+  <g transform="translate(212 72) scale(8)">
+    <rect x="2" y="0" width="3" height="1" fill="#26303d"/>
+    <rect x="1" y="1" width="5" height="5" fill="#26303d"/>
+    <rect x="0" y="2" width="7" height="3" fill="#26303d"/>
+    <rect x="2" y="6" width="1" height="2" fill="#26303d"/>
+    <rect x="5" y="6" width="1" height="2" fill="#26303d"/>
+    <rect x="2" y="2" width="1" height="1" fill="#f5eee8"/>
+    <rect x="4" y="2" width="1" height="1" fill="#f5eee8"/>
+    <rect x="3" y="3" width="1" height="1" fill="#f5eee8"/>
+  </g>
+
+  <!-- A horizontal corpse pose, useful if the existing body sprite is too small. -->
+  <g transform="translate(342 88) scale(8)">
+    <rect x="0" y="2" width="8" height="3" fill="#26303d"/>
+    <rect x="1" y="1" width="3" height="1" fill="#26303d"/>
+    <rect x="1" y="5" width="1" height="2" fill="#26303d"/>
+    <rect x="6" y="5" width="1" height="2" fill="#26303d"/>
+    <rect x="2" y="2" width="1" height="1" fill="#687386"/>
+  </g>
+
+  <g fill="#b6b0b8" font-family="monospace" font-size="10">
+    <text x="42" y="164">same colour for every body</text>
+    <text x="194" y="164">tiny readable mark</text>
+    <text x="348" y="164">strongest silhouette</text>
+  </g>
+</svg>

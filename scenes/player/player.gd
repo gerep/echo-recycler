@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+@onready var corpses_count: Label = %CorpsesCount
+
 signal died(death_position: Vector2, death_velocity: Vector2)
 
 @export var move_speed := 120.0
@@ -112,3 +114,7 @@ func die() -> void:
 	collision_layer = 0
 	collision_mask = 0
 	died.emit(death_position, death_velocity)
+
+
+func ui_set_available_corpses(i: int) -> void:
+	corpses_count.text = "x" + str(i)

@@ -27,6 +27,7 @@ var _fade_rect: ColorRect
 func _ready() -> void:
 	_create_transition_overlay()
 	_connect_player($Player)
+	player.ui_set_available_corpses(MAX_DEAD_BODIES)
 
 
 func _create_transition_overlay() -> void:
@@ -103,10 +104,3 @@ func _spawn_dead_body(death_position: Vector2, death_velocity: Vector2) -> void:
 	dead_body.global_position = death_position
 	dead_body.linear_velocity = death_velocity
 	dead_bodies.append(dead_body)
-	_update_dead_body_tints()
-
-
-func _update_dead_body_tints() -> void:
-	for index in dead_bodies.size():
-		var brightness := 0.6 + (0.2 * index)
-		dead_bodies[index].modulate = Color(brightness, brightness, brightness)
