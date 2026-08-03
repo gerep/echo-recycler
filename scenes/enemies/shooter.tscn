@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://cgbskr0q1th4h"]
+
+[ext_resource type="Texture2D" uid="uid://b8rjx3io3y40m" path="res://assets/tiles/tile_0094.png" id="1_tuqsv"]
+[ext_resource type="Script" uid="uid://b16ul8iqk71ou" path="res://scenes/enemies/shooter.gd" id="2_4yo8t"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_20cm6"]
+size = Vector2(8, 8)
+
+[node name="Shooter" type="StaticBody2D" unique_id=78809728]
+script = ExtResource("2_4yo8t")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=734194349]
+texture = ExtResource("1_tuqsv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=540993368]
+shape = SubResource("RectangleShape2D_20cm6")

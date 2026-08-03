@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://k2ihfuungjt4" path="res://scenes/end/end.tscn" id="6_vsfy4"]
 [ext_resource type="PackedScene" uid="uid://dmjphmpjtsgn4" path="res://scenes/key/key.tscn" id="7_w53h0"]
 [ext_resource type="Texture2D" uid="uid://dwont2owx4ijc" path="res://assets/tiles/tile_0066.png" id="8_u6gdm"]
+[ext_resource type="PackedScene" uid="uid://cgbskr0q1th4h" path="res://scenes/enemies/shooter.tscn" id="9_8ri5e"]
 [ext_resource type="FontFile" uid="uid://y4gviqu7pfkd" path="res://assets/fonts/ARCADECLASSIC.TTF" id="9_a1u8d"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sn7cj"]
@@ -286,15 +287,20 @@ theme_override_font_sizes/font_size = 14
 text = "press   r   to   die"
 
 [node name="TutorialLabel2" type="Label" parent="." unique_id=747200592]
-offset_left = 147.0
-offset_top = 16.0
-offset_right = 250.0
-offset_bottom = 85.0
+offset_left = 91.0
+offset_top = 11.0
+offset_right = 203.0
+offset_bottom = 80.0
 size_flags_horizontal = 4
 theme_override_fonts/font = ExtResource("9_a1u8d")
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 14
 text = "pile   the   bodies
 to   reach"
+horizontal_alignment = 1
+
+[node name="Shooter" parent="TutorialLabel2" unique_id=1396155786 instance=ExtResource("9_8ri5e")]
+position = Vector2(-42, 73)
+shooting_direction = "left"
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=672994150]
 
