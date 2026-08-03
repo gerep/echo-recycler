@@ -3,7 +3,6 @@ extends Node2D
 const PLAYER_SCENE := preload("res://scenes/player/player.tscn")
 const DEAD_BODY_SCENE := preload("res://scenes/player/dead_body.tscn")
 
-const MAX_DEAD_BODIES := 10
 const FADE_OUT_DURATION := 0.12
 const FADE_IN_DURATION := 0.2
 const RESPAWN_OFFSETS := [
@@ -20,6 +19,7 @@ const RESPAWN_OFFSETS := [
 @onready var keys_count: Label = %KeysCount
 
 @export var required_keys: int = 1
+@export var max_dead_bodies := 1
 
 var player: CharacterBody2D
 var dead_bodies: Array[RigidBody2D] = []
@@ -104,7 +104,7 @@ func _find_respawn_position(next_player: CharacterBody2D) -> Vector2:
 
 
 func _spawn_dead_body(death_position: Vector2, death_velocity: Vector2) -> void:
-	if dead_bodies.size() >= MAX_DEAD_BODIES:
+	if dead_bodies.size() >= max_dead_bodies:
 		var oldest: RigidBody2D = dead_bodies.pop_front()
 		if is_instance_valid(oldest):
 			oldest.queue_free()
