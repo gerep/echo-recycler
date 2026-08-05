@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dwont2owx4ijc" path="res://assets/tiles/tile_0066.png" id="1_xertp"]
 [ext_resource type="Texture2D" uid="uid://cre5548bgcpdw" path="res://assets/tiles/tile_0066c.png" id="2_53fhu"]
 [ext_resource type="Texture2D" uid="uid://b0aomu6cettxt" path="res://assets/tiles/tile_0066b.png" id="2_kfgsg"]
-[ext_resource type="AudioStream" path="res://assets/xpmonster-jingling-keys-419578.mp3" id="4_pickup"]
+[ext_resource type="AudioStream" uid="uid://2uia2y6sep7q" path="res://assets/xpmonster-jingling-keys-419578.mp3" id="4_pickup"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_mxh0g"]
 animations = [{
@@ -29,30 +29,6 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_20cm6"]
 size = Vector2(8, 7)
 
-[sub_resource type="Gradient" id="Gradient_r14ls"]
-colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_bfuwn"]
-gradient = SubResource("Gradient_r14ls")
-
-[sub_resource type="Curve" id="Curve_3l1ii"]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.50110143), 0.0, 0.0, 0, 0]
-point_count = 2
-
-[sub_resource type="CurveTexture" id="CurveTexture_8bdhr"]
-curve = SubResource("Curve_3l1ii")
-
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_20cm6"]
-radial_velocity_min = -2.2351742e-05
-radial_velocity_max = 9.999977
-gravity = Vector3(0, 0, 0)
-linear_accel_min = -2.2351742e-06
-linear_accel_max = 3.9999976
-scale_min = 0.5
-scale_max = 0.5
-scale_curve = SubResource("CurveTexture_8bdhr")
-color_ramp = SubResource("GradientTexture1D_bfuwn")
-
 [node name="Key" type="Area2D" unique_id=656800669]
 collision_layer = 0
 collision_mask = 2
@@ -67,13 +43,6 @@ frame_progress = 0.9239533
 position = Vector2(0, 0.5)
 shape = SubResource("RectangleShape2D_20cm6")
 
-[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=886019293]
-emitting = false
-amount = 15
-texture = ExtResource("1_xertp")
-one_shot = true
-explosiveness = 1.0
-process_material = SubResource("ParticleProcessMaterial_20cm6")
-
-[node name="PickupSound" type="AudioStreamPlayer" parent="."]
+[node name="PickupSound" type="AudioStreamPlayer" parent="." unique_id=219020055]
 stream = ExtResource("4_pickup")
+volume_db = 6.0

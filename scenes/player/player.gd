@@ -2,10 +2,11 @@ extends CharacterBody2D
 
 signal died(death_position: Vector2, death_velocity: Vector2)
 
-@export var move_speed := 120.0
-@export var acceleration := 1200.0
-@export var deceleration := 1800.0
+@export var move_speed := 90.0
+@export var acceleration := 900.0
+@export var deceleration := 1400.0
 @export var jump_velocity := -270.0
+@export_range(0.0, 1.0) var jump_cut_multiplier := 0.45
 @export var coyote_time := 0.1
 @export var jump_buffer_time := 0.1
 @export var max_fall_speed := 500.0
@@ -42,6 +43,9 @@ func _physics_process(delta: float) -> void:
 		velocity.y = jump_velocity
 		_jump_buffer_timer = 0.0
 		_coyote_timer = 0.0
+
+	if Input.is_action_just_released("jump") and velocity.y < 0.0:
+		velocity.y *= jump_cut_multiplier
 
 	if not is_on_floor():
 		velocity += get_gravity() * delta

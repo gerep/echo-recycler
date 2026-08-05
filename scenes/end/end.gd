@@ -70,4 +70,8 @@ func _close_door() -> void:
 
 
 func _change_level() -> void:
-	get_tree().change_scene_to_file(next_level_path)
+	var level := get_parent()
+	if level.has_method("transition_to_scene"):
+		level.call(&"transition_to_scene", next_level_path)
+	else:
+		get_tree().change_scene_to_file(next_level_path)

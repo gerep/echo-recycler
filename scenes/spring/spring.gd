@@ -4,6 +4,7 @@ extends Area2D
 @export var animation_duration := 0.2
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var spring_sound: AudioStreamPlayer = $SpringSound
 
 var _active := false
 
@@ -20,6 +21,7 @@ func _on_body_entered(body: Node2D) -> void:
 
 	_active = true
 	body.launch_upward(launch_speed)
+	spring_sound.play()
 	animated_sprite.play("default")
 
 	await get_tree().create_timer(animation_duration).timeout

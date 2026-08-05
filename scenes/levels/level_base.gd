@@ -6,6 +6,8 @@ const HURT_SOUND := preload("res://assets/stepir44-hurt-sound-435314.mp3")
 
 const FADE_OUT_DURATION := 0.12
 const FADE_IN_DURATION := 0.2
+const EXIT_PAUSE_DURATION := 0.3
+const EXIT_FADE_DURATION := 0.35
 const RESPAWN_OFFSETS := [
 	Vector2.ZERO,
 	Vector2(8.0, 0.0),
@@ -25,6 +27,7 @@ const RESPAWN_OFFSETS := [
 var player: CharacterBody2D
 var dead_bodies: Array[RigidBody2D] = []
 var _respawn_scheduled := false
+var _scene_transition_started := false
 var _fade_rect: ColorRect
 
 
@@ -92,8 +95,24 @@ func _respawn_player() -> void:
 
 func _fade_to(alpha: float, duration: float) -> void:
 	var tween := create_tween()
+	tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	tween.tween_property(_fade_rect, "color:a", alpha, duration).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
 	await tween.finished
+
+
+func transition_to_scene(scene_path: String) -> void:
+	if _scene_transition_started:
+		return
+
+	_scene_transition_started = true
+	get_tree().paused = true
+	await get_tree().create_timer(EXIT_PAUSE_DURATION, true).timeout
+	await _fade_to(1.0, EXIT_FADE_DURATION)
+	get_tree().paused = false
+	var error := get_tree().change_scene_to_file(scene_path)
+	if error != OK:
+		_scene_transition_started = false
+		push_error("Could not load scene: %s" % scene_path)
 
 
 func _find_respawn_position(next_player: CharacterBody2D) -> Vector2:

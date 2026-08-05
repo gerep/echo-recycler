@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://u8ldo6b81tm8" path="res://assets/tiles/tile_0015.png" id="1_iqvux"]
 [ext_resource type="Texture2D" uid="uid://c3q5ln4bg4rt4" path="res://assets/tiles/tile_0030.png" id="2_irsck"]
 [ext_resource type="Script" uid="uid://c538esse483q4" path="res://scenes/spring/spring.gd" id="3_spring"]
+[ext_resource type="AudioStream" path="res://assets/freesound_community-jump-sound-14839.wav" id="4_spring_sound"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_20cm6"]
 animations = [{
@@ -32,3 +33,6 @@ frame_progress = 0.53734165
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2060614563]
 shape = SubResource("RectangleShape2D_20cm6")
+
+[node name="SpringSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_spring_sound")

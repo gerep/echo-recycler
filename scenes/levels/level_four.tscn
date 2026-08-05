@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://bt8xainggk3lm" path="res://scenes/lock/wall.tscn" id="6_87pl0"]
 [ext_resource type="PackedScene" uid="uid://dmjphmpjtsgn4" path="res://scenes/key/key.tscn" id="7_r5fkw"]
 [ext_resource type="PackedScene" uid="uid://bmw3i6dn5djfn" path="res://scenes/spike/spike.tscn" id="9_r5fkw"]
+[ext_resource type="PackedScene" uid="uid://cnme8b7c8vk0o" path="res://scenes/levels/ui.tscn" id="10_pxb0e"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_asnl3"]
 texture = ExtResource("1_nqkga")
@@ -264,3 +265,5 @@ position = Vector2(85, 84)
 
 [node name="Spike3" parent="." unique_id=713078468 instance=ExtResource("9_r5fkw")]
 position = Vector2(69, 84)
+
+[node name="UI" parent="." unique_id=346574203 instance=ExtResource("10_pxb0e")]

@@ -50,15 +50,15 @@ layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.6392157, 0, 1)
 theme_override_fonts/font = ExtResource("1_mts28")
 theme_override_font_sizes/font_size = 24
-text = "Echo Recycler"
+text = "Thank  you  for  playing"
 horizontal_alignment = 1
 
-[node name="Message" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1580945927]
+[node name="Title2" type="Label" parent="CenterContainer/VBoxContainer" unique_id=2009472815]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.5137255, 0.4627451, 0.6117647, 1)
 theme_override_fonts/font = ExtResource("1_mts28")
-theme_override_font_sizes/font_size = 24
-text = "Recycling   Complete"
+theme_override_font_sizes/font_size = 30
+text = "Echo Recycler"
 horizontal_alignment = 1
 
 [node name="ReplayPrompt" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1919923467]
