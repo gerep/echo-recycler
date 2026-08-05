@@ -1,6 +1,7 @@
 extends CanvasLayer
 
 @onready var keys_count: Label = %KeysCount
+@onready var body_count: Label = %BodyCount
 
 var _required_keys := 0
 
@@ -18,6 +19,10 @@ func set_required_keys(count: int) -> void:
 
 func _on_key_collected(remaining_keys: int) -> void:
 	_update_count(remaining_keys)
+
+
+func set_max_bodies(max_bodies: int) -> void:
+	body_count.text = str(max_bodies)
 
 
 func _update_count(remaining_keys: int) -> void:

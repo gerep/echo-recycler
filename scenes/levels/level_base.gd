@@ -38,6 +38,8 @@ func _ready() -> void:
 	GameManager.start_level(required_keys)
 	if level_ui != null and level_ui.has_method("set_required_keys"):
 		level_ui.set_required_keys(required_keys)
+	if level_ui != null and level_ui.has_method("set_max_bodies"):
+		level_ui.set_max_bodies(max_dead_bodies)
 
 
 func _create_transition_overlay() -> void:
