@@ -1,10 +1,23 @@
 extends Node
 
-signal key_collected
+signal level_started(required_keys: int)
+signal key_collected(remaining_keys: int)
 
-var total_keys: int = 0
-var level_required_keys: int = 0
+var remaining_keys := 0
 
 
-func _ready() -> void:
-	key_collected.connect(func(): total_keys += 1)
+func start_level(required_keys: int) -> void:
+	remaining_keys = required_keys
+	level_started.emit(required_keys)
+
+
+func collect_key() -> void:
+	if remaining_keys <= 0:
+		return
+
+	remaining_keys -= 1
+	key_collected.emit(remaining_keys)
+
+
+func all_keys_collected() -> bool:
+	return remaining_keys == 0

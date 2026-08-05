@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://boasl2ob353gh" path="res://assets/tiles/tile_0107.png" id="4_75vfm"]
 [ext_resource type="Texture2D" uid="uid://o2nf44grewak" path="res://assets/tiles/tile_0106.png" id="5_0owmy"]
 [ext_resource type="Texture2D" uid="uid://cmnx037ehfpxk" path="res://assets/tiles/tile_0106b.png" id="6_qek5x"]
+[ext_resource type="AudioStream" path="res://assets/footstep_carpet_004.ogg" id="7_footstep"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dovo2"]
 size = Vector2(6, 6)
@@ -61,3 +62,6 @@ autoplay = "idle"
 [node name="Camera2D" type="Camera2D" parent="." unique_id=572022148]
 zoom = Vector2(3, 3)
 position_smoothing_enabled = true
+
+[node name="FootstepPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_footstep")

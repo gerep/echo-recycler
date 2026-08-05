@@ -16,6 +16,11 @@ var _jump_buffer_timer := 0.0
 var _is_dead := false
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
+@onready var footstep_player: AudioStreamPlayer = $FootstepPlayer
+
+
+func _ready() -> void:
+	animated_sprite_2d.frame_changed.connect(_on_animation_frame_changed)
 
 
 func _physics_process(delta: float) -> void:
@@ -64,6 +69,16 @@ func _update_animation(direction: float) -> void:
 		animated_sprite_2d.flip_h = direction < 0.0
 
 
+func _on_animation_frame_changed() -> void:
+	if _is_dead or animated_sprite_2d.animation != &"running":
+		return
+	if not is_on_floor() or absf(velocity.x) <= 1.0:
+		return
+
+	footstep_player.pitch_scale = randf_range(0.9, 1.1)
+	footstep_player.play()
+
+
 func _push_corpses(direction: float) -> void:
 	for index in get_slide_collision_count():
 		var collision: KinematicCollision2D = get_slide_collision(index)
@@ -105,6 +120,12 @@ func launch_upward(speed: float) -> void:
 	animated_sprite_2d.play("jump")
 
 
+func set_respawning(is_respawning: bool) -> void:
+	set_physics_process(not is_respawning)
+	set_process_input(not is_respawning)
+	collision_layer = 0 if is_respawning else 2
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if _is_dead:
 		return
@@ -118,6 +139,7 @@ func die() -> void:
 		return
 
 	_is_dead = true
+	footstep_player.stop()
 	var death_position := global_position
 	var death_velocity := velocity
 

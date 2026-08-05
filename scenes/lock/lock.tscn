@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://grxsx4afmdo1"]
+
+[ext_resource type="Texture2D" uid="uid://16qe4k4lyq44" path="res://assets/tiles/tile_0067.png" id="1_ocufq"]
+[ext_resource type="Script" uid="uid://dwtch28tohbi" path="res://scenes/lock/lock.gd" id="2_lock"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_20cm6"]
+size = Vector2(6, 4)
+
+[node name="Lock" type="Area2D" unique_id=1943880189]
+collision_layer = 0
+collision_mask = 6
+script = ExtResource("2_lock")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=673472382]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_20cm6")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1403053374]
+texture = ExtResource("1_ocufq")

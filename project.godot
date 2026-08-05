@@ -18,6 +18,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 GameManager="*uid://bnyvof4204j8c"
+MusicManager="*res://music_manager.gd"
 
 [display]
 
@@ -52,7 +53,7 @@ jump={
 
 2d_physics/layer_1="WORLD"
 2d_physics/layer_2="PLAYER"
-2d_physics/layer_3="ENEMIES"
+2d_physics/layer_3="DEAD_BODY"
 2d_physics/layer_4="HAZARD"
 
 [physics]
@@ -63,3 +64,4 @@ jump={
 
 textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
+environment/defaults/default_clear_color=Color(0.37254903, 0.34117648, 0.30980393, 1)

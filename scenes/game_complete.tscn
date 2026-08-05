@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://buya4ej2bcd8"]
+
+[ext_resource type="FontFile" uid="uid://y4gviqu7pfkd" path="res://assets/fonts/ARCADECLASSIC.TTF" id="1_mts28"]
+[ext_resource type="Texture2D" uid="uid://dxvw56l3drnvd" path="res://assets/gameimage.png" id="1_ratqx"]
+[ext_resource type="Script" uid="uid://b8vlahc41l7td" path="res://scenes/game_complete.gd" id="1_rqthc"]
+
+[node name="GameComplete" type="Control" unique_id=546052926]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_rqthc")
+
+[node name="Background" type="TextureRect" parent="." unique_id=727404396]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_ratqx")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1004667647]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.5882353)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1822274527]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=2045307440]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="CenterContainer/VBoxContainer" unique_id=2124700125]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.6392157, 0, 1)
+theme_override_fonts/font = ExtResource("1_mts28")
+theme_override_font_sizes/font_size = 24
+text = "Echo Recycler"
+horizontal_alignment = 1
+
+[node name="Message" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1580945927]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5137255, 0.4627451, 0.6117647, 1)
+theme_override_fonts/font = ExtResource("1_mts28")
+theme_override_font_sizes/font_size = 24
+text = "Recycling   Complete"
+horizontal_alignment = 1
+
+[node name="ReplayPrompt" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1919923467]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_mts28")
+text = "Press   Space   to   play   again"
+horizontal_alignment = 1

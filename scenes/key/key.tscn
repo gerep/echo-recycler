@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dwont2owx4ijc" path="res://assets/tiles/tile_0066.png" id="1_xertp"]
 [ext_resource type="Texture2D" uid="uid://cre5548bgcpdw" path="res://assets/tiles/tile_0066c.png" id="2_53fhu"]
 [ext_resource type="Texture2D" uid="uid://b0aomu6cettxt" path="res://assets/tiles/tile_0066b.png" id="2_kfgsg"]
+[ext_resource type="AudioStream" path="res://assets/xpmonster-jingling-keys-419578.mp3" id="4_pickup"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_mxh0g"]
 animations = [{
@@ -73,3 +74,6 @@ texture = ExtResource("1_xertp")
 one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_20cm6")
+
+[node name="PickupSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_pickup")
