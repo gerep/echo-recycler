@@ -2,6 +2,10 @@ extends CharacterBody2D
 
 signal died(death_position: Vector2, death_velocity: Vector2)
 
+const WORLD_COLLISION_MASK := 1
+const GOD_MODE_COLLISION_MASK := 5
+const DEFAULT_COLLISION_MASK := 13
+
 @export var move_speed := 90.0
 @export var acceleration := 900.0
 @export var deceleration := 1400.0
@@ -11,6 +15,11 @@ signal died(death_position: Vector2, death_velocity: Vector2)
 @export var jump_buffer_time := 0.1
 @export var max_fall_speed := 500.0
 @export var corpse_push_speed := 80.0
+@export var god_mode := false:
+	set(value):
+		god_mode = value
+		if is_inside_tree():
+			_update_collision_mask()
 
 var _coyote_timer := 0.0
 var _jump_buffer_timer := 0.0
@@ -22,6 +31,15 @@ var _is_dead := false
 
 func _ready() -> void:
 	animated_sprite_2d.frame_changed.connect(_on_animation_frame_changed)
+	_update_collision_mask()
+
+
+func _update_collision_mask() -> void:
+	collision_mask = GOD_MODE_COLLISION_MASK if god_mode else DEFAULT_COLLISION_MASK
+
+
+func can_be_hurt() -> bool:
+	return not god_mode
 
 
 func _physics_process(delta: float) -> void:
@@ -128,6 +146,7 @@ func set_respawning(is_respawning: bool) -> void:
 	set_physics_process(not is_respawning)
 	set_process_input(not is_respawning)
 	collision_layer = 0 if is_respawning else 2
+	collision_mask = GOD_MODE_COLLISION_MASK if god_mode else DEFAULT_COLLISION_MASK
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -135,10 +154,21 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 
 	if event is InputEventKey and event.physical_keycode == KEY_R and event.pressed and not event.echo:
-		die()
+		if god_mode:
+			place_body()
+		else:
+			die()
 
 
-func die() -> void:
+func set_god_mode(enabled: bool) -> void:
+	god_mode = enabled
+
+
+func is_god_mode_enabled() -> bool:
+	return god_mode
+
+
+func place_body() -> void:
 	if _is_dead:
 		return
 
@@ -154,3 +184,10 @@ func die() -> void:
 	collision_layer = 0
 	collision_mask = 0
 	died.emit(death_position, death_velocity)
+
+
+func die() -> void:
+	if _is_dead or god_mode:
+		return
+
+	place_body()

@@ -6,5 +6,7 @@ func _ready() -> void:
 
 
 func _on_body_entered(body: Node2D) -> void:
+	if body.has_method("can_be_hurt") and not body.can_be_hurt():
+		return
 	if body.has_method("die"):
 		body.die()

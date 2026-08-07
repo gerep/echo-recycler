@@ -29,17 +29,79 @@ var dead_bodies: Array[RigidBody2D] = []
 var _respawn_scheduled := false
 var _scene_transition_started := false
 var _fade_rect: ColorRect
+var _bodies_placed := 0
+var _debug_label: Label
+var _debug_hud_visible := true
 
 
 func _ready() -> void:
+	set_process(OS.is_debug_build())
 	_create_transition_overlay()
 	_connect_player($Player)
+	_create_debug_test_hud()
 
 	GameManager.start_level(required_keys)
 	if level_ui != null and level_ui.has_method("set_required_keys"):
 		level_ui.set_required_keys(required_keys)
 	if level_ui != null and level_ui.has_method("set_max_bodies"):
 		level_ui.set_max_bodies(max_dead_bodies)
+
+
+func _process(_delta: float) -> void:
+	_update_debug_test_hud()
+
+
+func _create_debug_test_hud() -> void:
+	if not OS.is_debug_build():
+		return
+
+	var debug_layer := CanvasLayer.new()
+	debug_layer.layer = 200
+	add_child(debug_layer)
+
+	_debug_label = Label.new()
+	_debug_label.position = Vector2(8.0, 42.0)
+	_debug_label.add_theme_color_override("font_color", Color(1.0, 0.85, 0.35))
+	_debug_label.add_theme_color_override("font_shadow_color", Color(0.0, 0.0, 0.0, 0.8))
+	_debug_label.add_theme_constant_override("shadow_offset_x", 1)
+	_debug_label.add_theme_constant_override("shadow_offset_y", 1)
+	debug_layer.add_child(_debug_label)
+
+
+func _update_debug_test_hud() -> void:
+	if _debug_label == null:
+		return
+
+	var god_mode_text := "OFF"
+	if is_instance_valid(player) and player.has_method(&"is_god_mode_enabled"):
+		god_mode_text = "ON" if bool(player.call(&"is_god_mode_enabled")) else "OFF"
+
+	_debug_label.text = "TEST  F1 god mode: %s  F2 reset  F3 HUD\nBodies active: %d/%d  placed this attempt: %d" % [
+		god_mode_text,
+		dead_bodies.size(),
+		max_dead_bodies,
+		_bodies_placed,
+	]
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not OS.is_debug_build() or not event is InputEventKey:
+		return
+	if not event.pressed or event.echo:
+		return
+
+	if event.physical_keycode == KEY_F1:
+		if is_instance_valid(player) and player.has_method(&"set_god_mode"):
+			var enabled := not bool(player.call(&"is_god_mode_enabled"))
+			player.call(&"set_god_mode", enabled)
+		get_viewport().set_input_as_handled()
+	elif event.physical_keycode == KEY_F2:
+		get_tree().reload_current_scene()
+		get_viewport().set_input_as_handled()
+	elif event.physical_keycode == KEY_F3:
+		_debug_hud_visible = not _debug_hud_visible
+		_debug_label.visible = _debug_hud_visible
+		get_viewport().set_input_as_handled()
 
 
 func _create_transition_overlay() -> void:
@@ -81,10 +143,15 @@ func _play_hurt_sound() -> void:
 func _respawn_player() -> void:
 	await _fade_to(1.0, FADE_OUT_DURATION)
 
+	var god_mode_enabled := false
+	if is_instance_valid(player) and player.has_method(&"is_god_mode_enabled"):
+		god_mode_enabled = bool(player.call(&"is_god_mode_enabled"))
+
 	if is_instance_valid(player):
 		player.queue_free()
 
 	var next_player := PLAYER_SCENE.instantiate() as CharacterBody2D
+	next_player.call(&"set_god_mode", god_mode_enabled)
 	next_player.call(&"set_respawning", true)
 	next_player.global_position = _find_respawn_position(next_player)
 	add_child(next_player)
@@ -134,6 +201,7 @@ func _find_respawn_position(next_player: CharacterBody2D) -> Vector2:
 
 
 func _spawn_dead_body(death_position: Vector2, death_velocity: Vector2) -> void:
+	_bodies_placed += 1
 	if dead_bodies.size() >= max_dead_bodies:
 		var oldest: RigidBody2D = dead_bodies.pop_front()
 		if is_instance_valid(oldest):
