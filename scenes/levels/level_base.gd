@@ -32,10 +32,11 @@ var _fade_rect: ColorRect
 var _bodies_placed := 0
 var _debug_label: Label
 var _debug_hud_visible := true
+var _development_tools_enabled := OS.is_debug_build() and not OS.has_feature("release") and not OS.has_feature("web")
 
 
 func _ready() -> void:
-	set_process(OS.is_debug_build())
+	set_process(_development_tools_enabled)
 	_create_transition_overlay()
 	_connect_player($Player)
 	_create_debug_test_hud()
@@ -52,7 +53,7 @@ func _process(_delta: float) -> void:
 
 
 func _create_debug_test_hud() -> void:
-	if not OS.is_debug_build():
+	if not _development_tools_enabled:
 		return
 
 	var debug_layer := CanvasLayer.new()
@@ -85,7 +86,7 @@ func _update_debug_test_hud() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not OS.is_debug_build() or not event is InputEventKey:
+	if not _development_tools_enabled or not event is InputEventKey:
 		return
 	if not event.pressed or event.echo:
 		return
